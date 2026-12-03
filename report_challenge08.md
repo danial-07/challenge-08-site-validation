@@ -9,7 +9,7 @@ Hd = 34.048 · (1 − e^(−0.15557·age))^0.84615
 
 R² = 0.787; Syx = 1.81 m (9.7 % of mean Hd). The fit is moderate because the curve has to represent plots of different productivity at once.
 
-![Residuals of the guide curve](../outputs/guide_curve_residuals.png)
+![Residuals of the guide curve](guide_curve_residuals.png)
 
 ## 3. Choice of the index age
 
@@ -25,13 +25,13 @@ R² = 0.787; Syx = 1.81 m (9.7 % of mean Hd). The fit is moderate because the cu
 
 The selected index age is **6.5 years**. At ages of 4–5 years the calculated S is far below the given one (the given S values are heights of about 20–26 m, which the trees only reach at 5.5–6.5 years). At 6.5 years the average level matches (mean difference −0.08 m).
 
-![SSE versus index age](../outputs/sse_vs_index_age.png)
+![SSE versus index age](sse_vs_index_age.png)
 
 **How firm is 6.5?** Not very. Between 5.5 and 7.0 years the SSE only varies from 23 to 32, and with a 0.1-year grid the minimum moves to 5.9 years (SSE 14.5). The curve is jagged because, when the index age changes, a plot may switch to a different "nearest" measurement. The data support an index age of roughly **6 years (5.5–6.5)**, not a precise value.
 
 ## 4. Bundle of site curves
 
-![Site curves S = 20, 22, 24, 26 and observed points](../outputs/site_curve_bundle.png)
+![Site curves S = 20, 22, 24, 26 and observed points](site_curve_bundle.png)
 
 Curves are drawn for index age 6.5 years; points are coloured by the **given** S. The points of the S = 20 stand lie close to the S = 20 curve, and the single S = 26 plot follows the S = 26 curve. The S = 22 and S = 24 plots overlap: several S = 24 plots lie on or below the S = 22 curve.
 
