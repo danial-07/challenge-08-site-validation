@@ -1,28 +1,32 @@
 # Data Challenge 08 – Site Classification: Validation of the Given Site Index
 
+**Author:** Daniyal Hussain · Universidade Federal de Minas Gerais (UFMG) · Forest Mensuration course
+
 Forest Mensuration course. The data file `Clutter_data_original.xlsx` already contains a site index S (20, 22, 24 or 26 m) for each of the nine permanent plots. This challenge **checks whether that S can be reproduced** from dominant height (Hd) and age alone, and prepares the data base for Challenge 09 (Clutter model).
 
-## Folder contents
+## Repository contents (all files are in the same folder)
 
-| Path | What it is |
+| File | What it is |
 |---|---|
-| `data/Clutter_data_original.xlsx` | Input: 43 measurements, 9 plots (stands 1, 2, 3, 6) |
-| `scripts/00_functions_challenge08.R` | All functions (reading, guide-curve fit, S from a measurement, index-age test, graphs) |
-| `scripts/01_site_validation.R` | Main script, CONFIG block at the top |
-| `outputs/fitted_guide_curve.csv` | Coefficients, fit metrics (R², Syx) and the selected index age |
-| `outputs/site_comparison.csv` | `stand, plot, s_given, s_calculated, difference` (+ extra columns) |
-| `outputs/consolidated_site_base.csv` | `stand, plot, age, hd, b, v, s` – ready for Challenge 09 |
-| `outputs/index_age_test.csv`, `index_age_test_fine.csv` | Index-age test (0.5-year grid of the assignment, and a 0.1-year check) |
-| `outputs/site_curve_bundle.png` | Bundle of site curves with the observed points |
-| `outputs/sse_vs_index_age.png`, `guide_curve_residuals.png` | SSE vs index age; guide-curve residuals |
-| `report/report_challenge08.md` | Short report: graph, comparison table, discussion |
+| `Clutter_data_original.xlsx` | Input: 43 measurements, 9 plots (stands 1, 2, 3, 6) |
+| `00_functions_challenge08.R` | All functions (reading, guide-curve fit, S from a measurement, index-age test, graphs) |
+| `01_site_validation.R` | Main script, CONFIG block at the top |
+| `fitted_guide_curve.csv` | Coefficients, fit metrics (R², Syx) and the selected index age |
+| `site_comparison.csv` | `stand, plot, s_given, s_calculated, difference` (+ extra columns) |
+| `consolidated_site_base.csv` | `stand, plot, age, hd, b, v, s` – ready for Challenge 09 |
+| `index_age_test.csv`, `index_age_test_fine.csv` | Index-age test (0.5-year grid of the assignment, and a 0.1-year check) |
+| `site_curve_bundle.png` | Bundle of site curves with the observed points |
+| `sse_vs_index_age.png`, `guide_curve_residuals.png` | SSE vs index age; guide-curve residuals |
+| `report_challenge08.md` | Short report: graph, comparison table, discussion |
+
+The CSV files in the table are created in the same folder when you run the script; the PNG graphs and the report are already included.
 
 ## How to run
 
 ```r
 install.packages("readxl")        # once
-setwd("path/to/challenge-08-site-validation")
-source("scripts/01_site_validation.R")
+setwd("path/to/this/folder")   # the folder that contains these files
+source("01_site_validation.R")
 ```
 
 ## Method
@@ -44,4 +48,4 @@ source("scripts/01_site_validation.R")
 
 - `consolidated_site_base.csv` keeps the **original S** from the file. The recalculated S does not reproduce the given classes well (see report), so it was not used to overwrite them.
 - All plots of one stand have the same given S. Because plots of the same stand differ in Hd, no index age can match every plot; part of the SSE is unavoidable (column `SSE_within_stand`).
-- The PNG graphs in `outputs/` are provided with the package; running the R script overwrites them with the R versions (same file names).
+- The PNG graphs in `` are provided with the package; running the R script overwrites them with the R versions (same file names).
