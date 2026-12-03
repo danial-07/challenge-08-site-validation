@@ -5,8 +5,8 @@
 #
 # HOW TO RUN
 #   1. install.packages("readxl")      (once)
-#   2. setwd() to the folder "challenge-08-site-validation"
-#   3. source("scripts/01_site_validation.R")
+#   2. setwd() to the folder that contains these files
+#   3. source("01_site_validation.R")
 #
 # STEPS (numbers = steps of the assignment)
 #   1. fit the guide curve to all plots together (column S NOT used)
@@ -18,9 +18,9 @@
 # =============================================================================
 
 # ----------------------------- CONFIG (edit here) ----------------------------
-DATA_FILE      <- "data/Clutter_data_original.xlsx"
-OUTPUT_DIR     <- "outputs"
-FUNCTIONS_FILE <- "scripts/00_functions_challenge08.R"
+DATA_FILE      <- "Clutter_data_original.xlsx"
+OUTPUT_DIR     <- "."          # results are written next to the scripts
+FUNCTIONS_FILE <- "00_functions_challenge08.R"
 
 INDEX_AGE_GRID <- seq(4, 7, by = 0.5)   # grid requested in the assignment
 FINE_GRID      <- seq(4, 7, by = 0.1)   # extra: finer grid, robustness check
